@@ -13,4 +13,6 @@ public interface ProjectRepository {
     Optional<Project> findById(UUID id);
 
     List<Project> findAll();
+
+    void deleteById(UUID id);
 }

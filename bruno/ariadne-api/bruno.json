@@ -1,0 +1,15 @@
+{
+  "name": "Ariadne API",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ],
+  "size": 0.0000400543212890625,
+  "filesCount": 1,
+  "presets": {
+    "requestType": "http",
+    "requestUrl": "http://localhost:8080"
+  },
+  "version": "1"
+}

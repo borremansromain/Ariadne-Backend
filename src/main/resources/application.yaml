@@ -1,0 +1,13 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  application:
+    name: Ariadne
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:15432/ariadne
+    username: ariadne
+    password: ${ARIADNE_DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update

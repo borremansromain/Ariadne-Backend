@@ -1,0 +1,28 @@
+meta {
+  name: Post Member
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/projects/d40d0b9b-2bc1-461a-9254-46430bb37f35/members
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "userId": "11111111-1111-1111-1111-111111111111",
+    "role": "MEMBER"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}

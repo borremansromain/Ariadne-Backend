@@ -1,0 +1,29 @@
+meta {
+  name: Create Task
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/projects/d40d0b9b-2bc1-461a-9254-46430bb37f35/tasks
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "title": "Créer la page dashboard",
+    "description": "Préparer la première version du dashboard",
+    "priority": "HIGH"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}

@@ -1,0 +1,28 @@
+meta {
+  name: Update Project
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrl}}/api/projects/8b442e55-657f-4cf2-acb3-2a3752e36e58
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Projet Ariadne modifié",
+    "description": "Description mise à jour"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}

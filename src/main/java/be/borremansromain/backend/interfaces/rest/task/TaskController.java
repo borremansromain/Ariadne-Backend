@@ -18,6 +18,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import be.borremansromain.backend.application.task.DeleteTaskUseCase;
+import org.springframework.web.bind.annotation.DeleteMapping;
 
 import java.util.List;
 import java.util.UUID;
@@ -30,17 +32,20 @@ public class TaskController {
     private final FindProjectTasksUseCase findProjectTasksUseCase;
     private final FindTaskUseCase findTaskUseCase;
     private final UpdateTaskUseCase updateTaskUseCase;
+    private final DeleteTaskUseCase deleteTaskUseCase;
 
     public TaskController(
             CreateTaskUseCase createTaskUseCase,
             FindProjectTasksUseCase findProjectTasksUseCase,
             FindTaskUseCase findTaskUseCase,
-            UpdateTaskUseCase updateTaskUseCase
+            UpdateTaskUseCase updateTaskUseCase,
+            DeleteTaskUseCase deleteTaskUseCase
     ) {
         this.createTaskUseCase = createTaskUseCase;
         this.findProjectTasksUseCase = findProjectTasksUseCase;
         this.findTaskUseCase = findTaskUseCase;
         this.updateTaskUseCase = updateTaskUseCase;
+        this.deleteTaskUseCase = deleteTaskUseCase;
     }
 
     @PostMapping
@@ -82,5 +87,21 @@ public class TaskController {
         return updateTaskUseCase.execute(projectId, taskId, command)
                 .map(task -> ResponseEntity.ok(TaskResponse.from(task)))
                 .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+    @DeleteMapping("/{taskId}")
+    public ResponseEntity<Void> delete(
+            @PathVariable UUID projectId,
+            @PathVariable UUID taskId
+    ) {
+        boolean deleted = deleteTaskUseCase.execute(
+                projectId,
+                taskId
+        );
+
+        if (!deleted) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.noContent().build();
     }
 }

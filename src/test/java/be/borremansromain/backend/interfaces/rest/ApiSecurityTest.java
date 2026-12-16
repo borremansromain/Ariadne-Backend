@@ -11,6 +11,8 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
@@ -39,6 +41,33 @@ class ApiSecurityTest {
     @Test
     void protectedApiRejectsAuthenticatedJwtWithoutRequiredRole() throws Exception {
         mockMvc.perform(get("/api/projects").with(jwt()))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void creatingProjectRequiresUserRole() throws Exception {
+        mockMvc.perform(post("/api/projects").with(jwt()))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void updatingProjectRequiresUserRole() throws Exception {
+        mockMvc.perform(put("/api/projects/00000000-0000-0000-0000-000000000000")
+                        .with(jwt()))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void listingProjectMembersRequiresUserRole() throws Exception {
+        mockMvc.perform(get("/api/projects/00000000-0000-0000-0000-000000000000/members")
+                        .with(jwt()))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void addingProjectMemberRequiresUserRole() throws Exception {
+        mockMvc.perform(post("/api/projects/00000000-0000-0000-0000-000000000000/members")
+                        .with(jwt()))
                 .andExpect(status().isForbidden());
     }
 }

@@ -23,23 +23,63 @@ public class SecurityConfig {
 
         http
                 .csrf(AbstractHttpConfigurer::disable)
-                .sessionManagement(session -> session
-                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/actuator/health").permitAll()
 
-                        // Lire les projets : rôle utilisateur obligatoire
+                .sessionManagement(session -> session
+                        .sessionCreationPolicy(
+                                SessionCreationPolicy.STATELESS
+                        )
+                )
+
+                .authorizeHttpRequests(authorize -> authorize
+
+                        // Endpoint de santé accessible sans connexion
+                        .requestMatchers("/actuator/health")
+                        .permitAll()
+
+                        // Lire les projets
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/projects/**"
                         )
                         .hasRole("ARIADNE_USER")
 
-                        // Les autres routes API nécessitent au minimum un JWT
-                        .requestMatchers("/api/**").authenticated()
+                        // Créer un projet
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/projects"
+                        )
+                        .hasRole("ARIADNE_USER")
 
-                        .anyRequest().permitAll()
+                        // Modifier un projet
+                        .requestMatchers(
+                                HttpMethod.PUT,
+                                "/api/projects/**"
+                        )
+                        .hasRole("ARIADNE_USER")
+
+                        // Consulter les membres d’un projet
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/projects/*/members"
+                        )
+                        .hasRole("ARIADNE_USER")
+
+                        // Ajouter un membre à un projet
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/projects/*/members"
+                        )
+                        .hasRole("ARIADNE_USER")
+
+                        // Les autres routes API nécessitent un JWT
+                        .requestMatchers("/api/**")
+                        .authenticated()
+
+                        // Les autres routes restent publiques
+                        .anyRequest()
+                        .permitAll()
                 )
+
                 .oauth2ResourceServer(oauth2 -> oauth2
                         .jwt(jwt -> jwt
                                 .jwtAuthenticationConverter(

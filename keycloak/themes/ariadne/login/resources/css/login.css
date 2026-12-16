@@ -26,7 +26,7 @@ body {
 }
 
 #kc-header {
-  margin: 0 0 clamp(32px, 6vw, 76px);
+  margin: 0 0 32px;
   padding: 0;
 }
 
@@ -42,16 +42,16 @@ body {
 #kc-header-wrapper::before {
   content: 'A';
   display: inline-flex;
-  width: clamp(40px, 7.85vw, 96px);
-  height: clamp(40px, 7.85vw, 96px);
+  width: 40px;
+  height: 40px;
   align-items: center;
   justify-content: center;
-  margin: 0 clamp(12px, 2vw, 24px) 0 0;
-  border-radius: clamp(12px, 2vw, 24px);
+  margin: 0 12px 0 0;
+  border-radius: 12px;
   background: var(--ariadne-lime);
   color: var(--ariadne-ink);
   font-family: 'Sora', system-ui, sans-serif;
-  font-size: clamp(20px, 3.8vw, 48px);
+  font-size: 20px;
   font-weight: 600;
   line-height: 1;
   vertical-align: middle;
@@ -62,7 +62,7 @@ body {
   display: inline-block;
   color: var(--ariadne-text);
   font-family: 'Sora', system-ui, sans-serif;
-  font-size: clamp(20px, 3.8vw, 48px);
+  font-size: 20px;
   font-weight: 600;
   letter-spacing: 0.06em;
   line-height: 1;
@@ -76,27 +76,33 @@ body {
   justify-content: center;
   min-height: 100dvh;
   box-sizing: border-box;
-  padding: clamp(24px, 6vw, 72px);
+  padding: 24px;
   background: var(--ariadne-surface) !important;
   background-image: none !important;
 }
 
 .card-pf {
   box-sizing: border-box;
-  width: min(950px, calc(100vw - 174px));
+  width: 400px;
+  height: 355px;
   max-width: 100%;
   margin: 0;
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--ariadne-border);
   border-top: 1px solid var(--ariadne-border);
-  border-radius: clamp(16px, 3.2vw, 40px);
+  border-radius: 16px;
   background: var(--ariadne-surface-raised);
   box-shadow: none;
 }
 
+.login-pf-header {
+  margin-bottom: 0;
+  padding: 16px 32px 0;
+}
+
 #kc-content-wrapper {
-  padding: clamp(36px, 6.5vw, 80px);
+  padding: 0 32px 32px;
 }
 
 .card-pf h1,
@@ -107,23 +113,37 @@ body {
 }
 
 #kc-page-title {
-  margin: 0 0 clamp(24px, 5.3vw, 64px);
-  font-size: clamp(24px, 4.6vw, 56px);
+  margin: 0 0 9px;
+  font-size: 24px;
   font-weight: 400;
   line-height: 1.25;
   color: var(--ariadne-text);
+  white-space: nowrap;
 }
 
 .form-group {
-  margin-bottom: clamp(24px, 5.3vw, 64px);
+  margin-bottom: 24px;
+}
+
+#kc-form-login > .form-group {
+  margin: 0 0 24px;
+}
+
+#kc-form-login > #kc-form-buttons,
+#kc-form-login > .form-group:last-child {
+  margin-bottom: 0;
+}
+
+.login-pf-settings {
+  display: none;
 }
 
 label {
   display: block;
-  margin-bottom: clamp(8px, 2vw, 24px);
+  margin-bottom: 8px;
   color: var(--ariadne-text-muted);
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: clamp(11px, 1.8vw, 22px);
+  font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.08em;
   line-height: 1.35;
@@ -131,13 +151,13 @@ label {
 
 .btn-primary {
   width: 100%;
-  min-height: clamp(48px, 9.3vw, 114px);
+  min-height: 48px;
   border: 0;
   border-radius: 999px;
   background: var(--ariadne-lime) !important;
   color: var(--ariadne-ink) !important;
   font-family: 'Manrope', system-ui, sans-serif;
-  font-size: clamp(15px, 2.4vw, 29px);
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -169,7 +189,7 @@ label {
   align-items: stretch;
   overflow: hidden;
   border: 1px solid var(--ariadne-border-strong) !important;
-  border-radius: clamp(10px, 2vw, 24px);
+  border-radius: 10px;
   background: var(--ariadne-surface-soft) !important;
 }
 
@@ -197,9 +217,9 @@ label {
 #kc-form-login .pf-c-input-group .pf-c-button,
 #kc-form-login .pf-c-input-group button,
 #kc-form-login button.pf-m-control {
-  flex: 0 0 clamp(56px, 7vw, 112px);
-  min-height: clamp(43px, 8.3vw, 102px);
-  padding: 0 clamp(12px, 1.5vw, 20px);
+  flex: 0 0 56px;
+  min-height: 42px;
+  padding: 0 12px;
   border: 0 !important;
   border-left: 1px solid var(--ariadne-border-strong) !important;
   border-radius: 0 !important;
@@ -207,13 +227,13 @@ label {
 
 input.form-control {
   box-sizing: border-box;
-  height: clamp(45px, 8.6vw, 106px);
+  height: 44px;
   border: 1px solid var(--ariadne-border-strong) !important;
-  border-radius: clamp(10px, 2vw, 24px);
+  border-radius: 10px;
   background: var(--ariadne-surface-soft) !important;
   color: var(--ariadne-text) !important;
   font-family: 'Manrope', system-ui, sans-serif;
-  font-size: clamp(14px, 2vw, 24px);
+  font-size: 14px;
   box-shadow: none;
 }
 
@@ -221,13 +241,13 @@ input.form-control {
 #kc-form-login input.form-control,
 #kc-form-login .pf-c-form-control {
   box-sizing: border-box;
-  height: clamp(45px, 8.6vw, 106px);
+  height: 44px;
   border: 1px solid var(--ariadne-border-strong) !important;
-  border-radius: clamp(10px, 2vw, 24px);
+  border-radius: 10px;
   background: var(--ariadne-surface-soft) !important;
   color: var(--ariadne-text) !important;
   font-family: 'Manrope', system-ui, sans-serif;
-  font-size: clamp(14px, 2vw, 24px);
+  font-size: 14px;
   box-shadow: none !important;
 }
 

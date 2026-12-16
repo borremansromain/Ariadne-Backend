@@ -29,6 +29,13 @@ tests {
   });
 }
 
+script:post-response {
+  const body = res.getBody();
+  if (res.getStatus() === 200 && body.access_token) {
+    bru.setVar("accessToken", body.access_token);
+  }
+}
+
 settings {
   encodeUrl: true
   timeout: 0

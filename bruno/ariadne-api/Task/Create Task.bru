@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{baseUrl}}/api/projects/d40d0b9b-2bc1-461a-9254-46430bb37f35/tasks
+  url: {{baseUrl}}/api/projects/{{projectId}}/tasks
   body: json
   auth: bearer
 }
@@ -23,6 +23,13 @@ body:json {
     "title": "Créer la page dashboard",
     "description": "Préparer la première version du dashboard",
     "priority": "HIGH"
+  }
+}
+
+script:post-response {
+  const body = res.getBody();
+  if (res.getStatus() === 201 && body.id) {
+    bru.setVar("taskId", body.id);
   }
 }
 

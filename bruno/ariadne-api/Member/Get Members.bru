@@ -1,7 +1,7 @@
 meta {
   name: Get Members
   type: http
-  seq: 4
+  seq: 2
 }
 
 get {
@@ -21,8 +21,9 @@ tests {
   });
 }
 
-settings {
-  encodeUrl: true
-  timeout: 0
-  forwardAuthorizationHeader: false
+script:post-response {
+  const body = res.getBody();
+  if (res.getStatus() === 200 && Array.isArray(body) && body.length > 0) {
+    bru.setVar("memberId", body[0].id);
+  }
 }

@@ -5,13 +5,20 @@ meta {
 }
 
 get {
-  url: {{baseUrl}}/api/projects/d40d0b9b-2bc1-461a-9254-46430bb37f35/tasks
+  url: {{baseUrl}}/api/projects/{{projectId}}/tasks
   body: none
   auth: bearer
 }
 
 auth:bearer {
   token: {{accessToken}}
+}
+
+script:post-response {
+  const body = res.getBody();
+  if (res.getStatus() === 200 && Array.isArray(body) && body.length > 0) {
+    bru.setVar("taskId", body[0].id);
+  }
 }
 
 settings {

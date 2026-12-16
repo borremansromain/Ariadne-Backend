@@ -1,25 +1,15 @@
 meta {
-  name: Update Member
+  name: Delete Member
   type: http
-  seq: 5
+  seq: 4
 }
 
-put {
+delete {
   url: {{baseUrl}}/api/projects/{{projectId}}/members/{{memberId}}
-  body: json
+  body: none
   auth: bearer
 }
 
 auth:bearer {
   token: {{accessToken}}
-}
-
-headers {
-  Content-Type: application/json
-}
-
-body:json {
-  {
-    "role": "ADMIN"
-  }
 }

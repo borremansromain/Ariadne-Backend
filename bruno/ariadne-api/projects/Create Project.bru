@@ -10,18 +10,25 @@ post {
   auth: bearer
 }
 
-auth:bearer {
-  token: {{accessToken}}
-}
-
 headers {
   Content-Type: application/json
 }
 
+auth:bearer {
+  token: {{accessToken}}
+}
+
 body:json {
   {
-    "name": "ll",
-    "description": "Test"
+    "name": "Projet MVP tested",
+    "description": "Projet de test pour Ariadne"
+  }
+}
+
+script:post-response {
+  const body = res.getBody();
+  if (res.getStatus() === 201 && body.id) {
+    bru.setVar("projectId", body.id);
   }
 }
 

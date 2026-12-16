@@ -11,3 +11,8 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: update
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:18082/realms/ariadne

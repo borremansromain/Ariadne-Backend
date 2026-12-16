@@ -1,0 +1,36 @@
+meta {
+  name: POST Keycloak Token
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{keycloakUrl}}/realms/ariadne/protocol/openid-connect/token
+  body: formUrlEncoded
+  auth: none
+}
+
+headers {
+  Content-Type: application/x-www-form-urlencoded
+}
+
+body:form-urlencoded {
+  client_id: ariadne-api
+  grant_type: password
+  username: {{keycloakUsername}}
+  password: {{keycloakPassword}}
+  scope: openid
+}
+
+tests {
+  test("Keycloak returns an access token", function() {
+    expect(res.status).to.equal(200);
+    expect(res.body.access_token).to.be.a("string");
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}

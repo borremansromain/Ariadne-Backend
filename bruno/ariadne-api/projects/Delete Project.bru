@@ -5,9 +5,19 @@ meta {
 }
 
 delete {
-  url: {{baseUrl}}/api/projects/8b442e55-657f-4cf2-acb3-2a3752e36e58
-  body: json
-  auth: inherit
+  url: {{baseUrl}}/api/projects/{{projectId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("Deletes the project", function() {
+    expect(res.status).to.equal(204);
+  });
 }
 
 settings {

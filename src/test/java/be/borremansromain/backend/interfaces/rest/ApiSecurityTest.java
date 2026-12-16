@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -30,7 +31,14 @@ class ApiSecurityTest {
 
     @Test
     void protectedApiAcceptsAuthenticatedJwt() throws Exception {
-        mockMvc.perform(get("/api/projects").with(jwt()))
+        mockMvc.perform(get("/api/projects").with(jwt()
+                        .authorities(new SimpleGrantedAuthority("ROLE_ARIADNE_USER"))))
                 .andExpect(status().isOk());
+    }
+
+    @Test
+    void protectedApiRejectsAuthenticatedJwtWithoutRequiredRole() throws Exception {
+        mockMvc.perform(get("/api/projects").with(jwt()))
+                .andExpect(status().isForbidden());
     }
 }

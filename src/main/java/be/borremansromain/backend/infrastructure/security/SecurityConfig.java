@@ -32,50 +32,60 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(authorize -> authorize
 
-                        // Endpoint de santé accessible sans connexion
                         .requestMatchers("/actuator/health")
                         .permitAll()
 
-                        // Lire les projets
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/projects/**"
                         )
                         .hasRole("ARIADNE_USER")
 
-                        // Créer un projet
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/projects"
                         )
                         .hasRole("ARIADNE_USER")
 
-                        // Modifier un projet
                         .requestMatchers(
                                 HttpMethod.PUT,
                                 "/api/projects/**"
                         )
                         .hasRole("ARIADNE_USER")
 
-                        // Consulter les membres d’un projet
+                        .requestMatchers(
+                                HttpMethod.DELETE,
+                                "/api/projects/**"
+                        )
+                        .hasRole("ARIADNE_USER")
+
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/projects/*/members"
                         )
                         .hasRole("ARIADNE_USER")
 
-                        // Ajouter un membre à un projet
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/projects/*/members"
                         )
                         .hasRole("ARIADNE_USER")
 
-                        // Les autres routes API nécessitent un JWT
+                        .requestMatchers(
+                                HttpMethod.PUT,
+                                "/api/projects/*/members/*"
+                        )
+                        .hasRole("ARIADNE_USER")
+
+                        .requestMatchers(
+                                HttpMethod.DELETE,
+                                "/api/projects/*/members/*"
+                        )
+                        .hasRole("ARIADNE_USER")
+
                         .requestMatchers("/api/**")
                         .authenticated()
 
-                        // Les autres routes restent publiques
                         .anyRequest()
                         .permitAll()
                 )

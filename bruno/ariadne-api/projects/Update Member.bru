@@ -1,0 +1,25 @@
+meta {
+  name: Update Member
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/api/projects/{{projectId}}/members/{{memberId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "role": "ADMIN"
+  }
+}

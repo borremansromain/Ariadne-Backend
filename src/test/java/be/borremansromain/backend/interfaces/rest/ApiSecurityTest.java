@@ -10,6 +10,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -67,6 +68,20 @@ class ApiSecurityTest {
     @Test
     void addingProjectMemberRequiresUserRole() throws Exception {
         mockMvc.perform(post("/api/projects/00000000-0000-0000-0000-000000000000/members")
+                        .with(jwt()))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void updatingProjectMemberRequiresUserRole() throws Exception {
+        mockMvc.perform(put("/api/projects/00000000-0000-0000-0000-000000000000/members/00000000-0000-0000-0000-000000000000")
+                        .with(jwt()))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void deletingProjectMemberRequiresUserRole() throws Exception {
+        mockMvc.perform(delete("/api/projects/00000000-0000-0000-0000-000000000000/members/00000000-0000-0000-0000-000000000000")
                         .with(jwt()))
                 .andExpect(status().isForbidden());
     }

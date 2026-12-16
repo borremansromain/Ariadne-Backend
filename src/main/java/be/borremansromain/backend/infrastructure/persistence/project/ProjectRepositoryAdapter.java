@@ -48,6 +48,11 @@ public class ProjectRepositoryAdapter implements ProjectRepository {
                 .toList();
     }
 
+    @Override
+    public void deleteById(UUID id) {
+        repository.deleteById(id);
+    }
+
     private Project toDomain(ProjectJpaEntity entity) {
         return Project.restore(
                 entity.getId(),

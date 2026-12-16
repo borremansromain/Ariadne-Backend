@@ -61,5 +61,12 @@ class CreateProjectServiceTest {
 
             return List.of(savedProject);
         }
+        @Override
+        public void deleteById(UUID id) {
+            if (savedProject != null
+                    && savedProject.id().equals(id)) {
+                savedProject = null;
+            }
+        }
     }
 }

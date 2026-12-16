@@ -2,6 +2,7 @@ package be.borremansromain.backend.interfaces.rest.project;
 
 import be.borremansromain.backend.application.project.CreateProjectCommand;
 import be.borremansromain.backend.application.project.CreateProjectUseCase;
+import be.borremansromain.backend.application.project.DeleteProjectUseCase;
 import be.borremansromain.backend.application.project.FindAllProjectsUseCase;
 import be.borremansromain.backend.application.project.FindProjectUseCase;
 import be.borremansromain.backend.application.project.UpdateProjectCommand;
@@ -10,6 +11,7 @@ import be.borremansromain.backend.domain.project.Project;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -30,17 +32,20 @@ public class ProjectController {
     private final FindProjectUseCase findProjectUseCase;
     private final FindAllProjectsUseCase findAllProjectsUseCase;
     private final UpdateProjectUseCase updateProjectUseCase;
+    private final DeleteProjectUseCase deleteProjectUseCase;
 
     public ProjectController(
             CreateProjectUseCase createProjectUseCase,
             FindProjectUseCase findProjectUseCase,
             FindAllProjectsUseCase findAllProjectsUseCase,
-            UpdateProjectUseCase updateProjectUseCase
+            UpdateProjectUseCase updateProjectUseCase,
+            DeleteProjectUseCase deleteProjectUseCase
     ) {
         this.createProjectUseCase = createProjectUseCase;
         this.findProjectUseCase = findProjectUseCase;
         this.findAllProjectsUseCase = findAllProjectsUseCase;
         this.updateProjectUseCase = updateProjectUseCase;
+        this.deleteProjectUseCase = deleteProjectUseCase;
     }
 
     @PostMapping
@@ -77,5 +82,16 @@ public class ProjectController {
         return updateProjectUseCase.execute(id, command)
                 .map(project -> ResponseEntity.ok(ProjectResponse.from(project)))
                 .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable UUID id) {
+        boolean deleted = deleteProjectUseCase.execute(id);
+
+        if (!deleted) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.noContent().build();
     }
 }

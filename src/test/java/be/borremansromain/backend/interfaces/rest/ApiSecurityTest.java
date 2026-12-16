@@ -87,6 +87,27 @@ class ApiSecurityTest {
     }
 
     @Test
+    void creatingTaskRequiresUserRole() throws Exception {
+        mockMvc.perform(post("/api/projects/00000000-0000-0000-0000-000000000000/tasks")
+                        .with(jwt()))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void updatingTaskRequiresUserRole() throws Exception {
+        mockMvc.perform(put("/api/projects/00000000-0000-0000-0000-000000000000/tasks/00000000-0000-0000-0000-000000000000")
+                        .with(jwt()))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void deletingTaskRequiresUserRole() throws Exception {
+        mockMvc.perform(delete("/api/projects/00000000-0000-0000-0000-000000000000/tasks/00000000-0000-0000-0000-000000000000")
+                        .with(jwt()))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
     void currentUserEndpointRequiresAuthentication() throws Exception {
         mockMvc.perform(get("/api/me"))
                 .andExpect(status().isUnauthorized());

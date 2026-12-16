@@ -83,6 +83,24 @@ public class SecurityConfig {
                         )
                         .hasRole("ARIADNE_USER")
 
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/projects/*/tasks"
+                        )
+                        .hasRole("ARIADNE_USER")
+
+                        .requestMatchers(
+                                HttpMethod.PUT,
+                                "/api/projects/*/tasks/*"
+                        )
+                        .hasRole("ARIADNE_USER")
+
+                        .requestMatchers(
+                                HttpMethod.DELETE,
+                                "/api/projects/*/tasks/*"
+                        )
+                        .hasRole("ARIADNE_USER")
+
                         .requestMatchers("/api/**")
                         .authenticated()
 

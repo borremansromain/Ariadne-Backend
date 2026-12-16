@@ -70,4 +70,16 @@ class ApiSecurityTest {
                         .with(jwt()))
                 .andExpect(status().isForbidden());
     }
+
+    @Test
+    void currentUserEndpointRequiresAuthentication() throws Exception {
+        mockMvc.perform(get("/api/me"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void currentUserEndpointAcceptsAuthenticatedJwt() throws Exception {
+        mockMvc.perform(get("/api/me").with(jwt()))
+                .andExpect(status().isOk());
+    }
 }

@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap');
+
+:root {
+  --ariadne-navy: #171c32;
+  --ariadne-lime: #d6ff3f;
+  --ariadne-ink: #0a0b0a;
+  --ariadne-paper: #f5f7fb;
+}
+
+body {
+  background: var(--ariadne-paper);
+  color: var(--ariadne-ink);
+  font-family: 'Manrope', system-ui, sans-serif;
+}
+
+#kc-header-wrapper {
+  color: var(--ariadne-navy);
+  font-family: 'Sora', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+#kc-header-wrapper::before {
+  content: '';
+  display: block;
+  width: 144px;
+  height: 36px;
+  margin: 0 auto 1rem;
+  background: url('../img/ariadne.svg') center / contain no-repeat;
+}
+
+.card-pf,
+#kc-content-wrapper {
+  border-radius: 1rem;
+}
+
+.card-pf {
+  border-top: 4px solid var(--ariadne-lime);
+  box-shadow: 0 1rem 2.5rem rgb(23 28 50 / 12%);
+}
+
+.card-pf h1,
+.card-pf h2,
+.card-pf h3 {
+  font-family: 'Sora', system-ui, sans-serif;
+}
+
+.btn-primary {
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--ariadne-navy);
+  color: white;
+  font-weight: 700;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: #252d50;
+}
+
+input.form-control {
+  border-radius: 0.5rem;
+}
+
+input.form-control:focus {
+  border-color: var(--ariadne-navy);
+  box-shadow: 0 0 0 2px var(--ariadne-lime);
+}

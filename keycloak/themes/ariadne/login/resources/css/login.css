@@ -26,7 +26,7 @@ body {
 }
 
 #kc-header {
-  margin: 0 0 32px;
+  margin: 0 0 clamp(32px, 6vw, 76px);
   padding: 0;
 }
 
@@ -40,12 +40,33 @@ body {
 }
 
 #kc-header-wrapper::before {
-  content: '';
-  display: block;
-  width: 144px;
-  height: 36px;
-  margin: 0 auto;
-  background: url('../img/ariadne.svg') center / contain no-repeat;
+  content: 'A';
+  display: inline-flex;
+  width: clamp(40px, 7.85vw, 96px);
+  height: clamp(40px, 7.85vw, 96px);
+  align-items: center;
+  justify-content: center;
+  margin: 0 clamp(12px, 2vw, 24px) 0 0;
+  border-radius: clamp(12px, 2vw, 24px);
+  background: var(--ariadne-lime);
+  color: var(--ariadne-ink);
+  font-family: 'Sora', system-ui, sans-serif;
+  font-size: clamp(20px, 3.8vw, 48px);
+  font-weight: 600;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+#kc-header-wrapper::after {
+  content: 'ARIADNE';
+  display: inline-block;
+  color: var(--ariadne-text);
+  font-family: 'Sora', system-ui, sans-serif;
+  font-size: clamp(20px, 3.8vw, 48px);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  vertical-align: middle;
 }
 
 .login-pf-page {
@@ -55,27 +76,27 @@ body {
   justify-content: center;
   min-height: 100dvh;
   box-sizing: border-box;
-  padding: 24px;
+  padding: clamp(24px, 6vw, 72px);
   background: var(--ariadne-surface) !important;
   background-image: none !important;
 }
 
 .card-pf {
   box-sizing: border-box;
-  width: 400px;
+  width: min(950px, calc(100vw - 174px));
   max-width: 100%;
   margin: 0;
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--ariadne-border);
   border-top: 1px solid var(--ariadne-border);
-  border-radius: 16px;
+  border-radius: clamp(16px, 3.2vw, 40px);
   background: var(--ariadne-surface-raised);
   box-shadow: none;
 }
 
 #kc-content-wrapper {
-  padding: 36px 32px 32px;
+  padding: clamp(36px, 6.5vw, 80px);
 }
 
 .card-pf h1,
@@ -86,23 +107,23 @@ body {
 }
 
 #kc-page-title {
-  margin: 0 0 24px;
-  font-size: 24px;
+  margin: 0 0 clamp(24px, 5.3vw, 64px);
+  font-size: clamp(24px, 4.6vw, 56px);
   font-weight: 400;
   line-height: 1.25;
   color: var(--ariadne-text);
 }
 
 .form-group {
-  margin-bottom: 24px;
+  margin-bottom: clamp(24px, 5.3vw, 64px);
 }
 
 label {
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: clamp(8px, 2vw, 24px);
   color: var(--ariadne-text-muted);
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 11px;
+  font-size: clamp(11px, 1.8vw, 22px);
   font-weight: 500;
   letter-spacing: 0.08em;
   line-height: 1.35;
@@ -110,13 +131,13 @@ label {
 
 .btn-primary {
   width: 100%;
-  min-height: 48px;
+  min-height: clamp(48px, 9.3vw, 114px);
   border: 0;
   border-radius: 999px;
   background: var(--ariadne-lime) !important;
   color: var(--ariadne-ink) !important;
   font-family: 'Manrope', system-ui, sans-serif;
-  font-size: 15px;
+  font-size: clamp(15px, 2.4vw, 29px);
   font-weight: 600;
 }
 
@@ -143,15 +164,56 @@ label {
   color: var(--ariadne-ink) !important;
 }
 
+#kc-form-login .pf-c-input-group {
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid var(--ariadne-border-strong) !important;
+  border-radius: clamp(10px, 2vw, 24px);
+  background: var(--ariadne-surface-soft) !important;
+}
+
+#kc-form-login .pf-c-input-group input,
+#kc-form-login .pf-c-input-group .pf-c-form-control,
+#kc-form-login .pf-c-input-group .pf-c-button,
+#kc-form-login .pf-c-input-group button,
+#kc-form-login button.pf-m-control {
+  background: var(--ariadne-surface-soft) !important;
+  background-color: var(--ariadne-surface-soft) !important;
+  background-image: none !important;
+  color: var(--ariadne-text-secondary) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+#kc-form-login .pf-c-input-group input,
+#kc-form-login .pf-c-input-group .pf-c-form-control {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+#kc-form-login .pf-c-input-group .pf-c-button,
+#kc-form-login .pf-c-input-group button,
+#kc-form-login button.pf-m-control {
+  flex: 0 0 clamp(56px, 7vw, 112px);
+  min-height: clamp(43px, 8.3vw, 102px);
+  padding: 0 clamp(12px, 1.5vw, 20px);
+  border: 0 !important;
+  border-left: 1px solid var(--ariadne-border-strong) !important;
+  border-radius: 0 !important;
+}
+
 input.form-control {
   box-sizing: border-box;
-  height: 45px;
+  height: clamp(45px, 8.6vw, 106px);
   border: 1px solid var(--ariadne-border-strong) !important;
-  border-radius: 10px;
+  border-radius: clamp(10px, 2vw, 24px);
   background: var(--ariadne-surface-soft) !important;
   color: var(--ariadne-text) !important;
   font-family: 'Manrope', system-ui, sans-serif;
-  font-size: 14px;
+  font-size: clamp(14px, 2vw, 24px);
   box-shadow: none;
 }
 
@@ -159,14 +221,19 @@ input.form-control {
 #kc-form-login input.form-control,
 #kc-form-login .pf-c-form-control {
   box-sizing: border-box;
-  height: 45px;
+  height: clamp(45px, 8.6vw, 106px);
   border: 1px solid var(--ariadne-border-strong) !important;
-  border-radius: 10px;
+  border-radius: clamp(10px, 2vw, 24px);
   background: var(--ariadne-surface-soft) !important;
   color: var(--ariadne-text) !important;
   font-family: 'Manrope', system-ui, sans-serif;
-  font-size: 14px;
+  font-size: clamp(14px, 2vw, 24px);
   box-shadow: none !important;
+}
+
+#kc-form-login .pf-c-input-group input,
+#kc-form-login .pf-c-input-group .pf-c-form-control {
+  border-color: transparent !important;
 }
 
 input.form-control:focus {

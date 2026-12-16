@@ -1,0 +1,30 @@
+meta {
+  name: Update Task
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/api/projects/d40d0b9b-2bc1-461a-9254-46430bb37f35/tasks/00000000-0000-0000-0000-000000000000
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "title": "Dashboard terminé",
+    "description": "La première version est prête",
+    "status": "DONE",
+    "priority": "HIGH"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}

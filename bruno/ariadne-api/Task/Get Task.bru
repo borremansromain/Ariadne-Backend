@@ -1,0 +1,17 @@
+meta {
+  name: Get Task
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/projects/d40d0b9b-2bc1-461a-9254-46430bb37f35/tasks/00000000-0000-0000-0000-000000000000
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}
